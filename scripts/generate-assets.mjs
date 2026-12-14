@@ -819,7 +819,7 @@ h1 {
 </html>`;
 }
 
-function renderPromoSmallHtml(icons) {
+function renderPromoSmallHtml() {
   return `<!doctype html>
 <html>
 <head>
@@ -836,7 +836,7 @@ html, body {
 .canvas {
   width: 440px;
   height: 280px;
-  padding: 22px 24px 0 24px;
+  padding: 20px 24px 0 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -849,99 +849,80 @@ html, body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
-.brand img {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  box-shadow: 0 3px 8px rgba(24,20,16,0.14);
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(24,20,16,0.16));
 }
 .brand span {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #44403c;
 }
 h1 {
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 40px;
+  font-size: 42px;
   line-height: 1.02;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: #181615;
 }
 .card-crop {
   background: #ffffff;
   border: 1px solid #e2ddd4;
   border-bottom: none;
-  border-radius: 14px 14px 0 0;
-  padding: 16px 18px 22px;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 20px 22px;
   box-shadow: 0 10px 28px rgba(45, 37, 28, 0.1);
 }
-.field-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 500;
-  color: #57534e;
-  margin-bottom: 7px;
-}
-.otp-boxes {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 7px;
-}
-.otp-box {
-  height: 38px;
-  border-radius: 8px;
-  border: 1.5px solid #d6d3cd;
+.single-input {
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #181615;
+  box-shadow: 0 0 0 3px rgba(24, 22, 21, 0.08);
   background: #ffffff;
+  padding: 0 14px;
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-.otp-box.focused {
-  border-color: #181615;
-  box-shadow: 0 0 0 2.5px rgba(24, 22, 21, 0.08);
+  gap: 3px;
+  font-size: 14px;
+  color: #a8a29e;
 }
 .caret {
-  width: 1.8px;
-  height: 18px;
+  width: 2px;
+  height: 19px;
   background: #181615;
   border-radius: 1px;
 }
 .chip-anchor {
   position: relative;
-  margin-top: 9px;
+  margin-top: 10px;
 }
 .ext-chip {
   padding: 4px;
-  border-radius: 11px;
+  border-radius: 12px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 8px 22px rgba(20,16,12,0.24), 0 2px 5px rgba(20,16,12,0.14);
 }
 .ext-chip-fill {
-  gap: 8px;
-  padding: 6px 9px;
-  border-radius: 8px;
+  gap: 9px;
+  padding: 7px 11px;
+  border-radius: 9px;
 }
 .ext-chip-fill strong {
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 .ext-chip-fill span {
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .ext-chip-fill time {
-  font-size: 11px;
+  font-size: 12px;
 }
 .ext-chip-close {
-  padding: 6px 8px;
-}
-.cursor {
-  position: absolute;
-  left: 48px;
-  top: 25px;
-  transform: scale(0.8);
-  transform-origin: top left;
+  padding: 7px 10px;
 }
 </style>
 </head>
@@ -949,22 +930,19 @@ h1 {
 <div class="canvas">
   <div class="top">
     <div class="brand">
-      <img src="${icons.normal}" alt="" />
+      <svg class="brand-icon" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        ${PADLOCK_ARTWORK}
+      </svg>
       <span>Autofill Email Codes</span>
     </div>
     <h1>Gmail codes, one click.</h1>
   </div>
   <div class="card-crop">
-    <span class="field-label">Verification code</span>
-    <div class="otp-boxes">
-      <div class="otp-box focused"><span class="caret"></span></div>
-      <div class="otp-box"></div>
-      <div class="otp-box"></div>
-      <div class="otp-box"></div>
-      <div class="otp-box"></div>
-      <div class="otp-box"></div>
+    <div class="single-input">
+      <span class="caret"></span>
+      <span>Enter 6-digit code</span>
     </div>
-    ${renderFillChip({ withCursor: true })}
+    ${renderFillChip({ withCursor: false })}
   </div>
 </div>
 </body>
@@ -1187,26 +1165,73 @@ function assertPngSpec(buffer, expected) {
 }
 
 async function renderAsset(
-  page,
-  { output, width, height, alpha, html, waitFonts },
+  browser,
+  { output, width, height, alpha, html, waitFonts, supersample = 1 },
 ) {
   const outPath = path.join(rootDir, output);
   await mkdir(path.dirname(outPath), { recursive: true });
-  await page.setViewportSize({ width, height });
-  await page.setContent(html, {
-    waitUntil: waitFonts ? "networkidle" : "load",
+  const page = await browser.newPage({
+    viewport: { width, height },
+    deviceScaleFactor: supersample,
   });
-  if (waitFonts) {
-    await page.evaluate(() => document.fonts.ready);
+  let buffer;
+  try {
+    await page.setContent(html, {
+      waitUntil: waitFonts ? "networkidle" : "load",
+    });
+    if (waitFonts) {
+      await page.evaluate(() => document.fonts.ready);
+    }
+    if (supersample === 1) {
+      buffer = await page.screenshot({
+        path: outPath,
+        type: "png",
+        omitBackground: alpha,
+      });
+    } else {
+      const hiRes = await page.screenshot({
+        type: "png",
+        omitBackground: alpha,
+      });
+      const downPage = await browser.newPage({
+        viewport: { width, height },
+        deviceScaleFactor: 1,
+      });
+      try {
+        await downPage.setContent(
+          `<!doctype html><html><body style="margin:0;overflow:hidden"><canvas id="c" width="${width}" height="${height}" style="display:block"></canvas></body></html>`,
+        );
+        await downPage.evaluate(
+          async ({ dataUrl, width: w, height: h }) => {
+            const img = new Image();
+            img.src = dataUrl;
+            await img.decode();
+            const ctx = document.getElementById("c").getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, w, h);
+          },
+          {
+            dataUrl: `data:image/png;base64,${hiRes.toString("base64")}`,
+            width,
+            height,
+          },
+        );
+        buffer = await downPage.screenshot({
+          path: outPath,
+          type: "png",
+          omitBackground: alpha,
+        });
+      } finally {
+        await downPage.close();
+      }
+    }
+  } finally {
+    await page.close();
   }
-  const buffer = await page.screenshot({
-    path: outPath,
-    type: "png",
-    omitBackground: alpha,
-  });
   assertPngSpec(buffer, { output, width, height, alpha });
   process.stdout.write(
-    `Rendered ${output} (${width}x${height} ${alpha ? "RGBA" : "RGB"})\n`,
+    `Rendered ${output} (${width}x${height} ${alpha ? "RGBA" : "RGB"}${supersample > 1 ? `, ${supersample}x supersampled` : ""})\n`,
   );
 }
 
@@ -1215,20 +1240,18 @@ async function pngDataUrl(relPath) {
   return `data:image/png;base64,${raw.toString("base64")}`;
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  args: ["--disable-lcd-text", "--font-render-hinting=none"],
+});
 try {
-  const page = await browser.newPage({
-    viewport: { width: 1280, height: 800 },
-    deviceScaleFactor: 1,
-  });
-
   for (const spec of ICON_SPECS) {
-    await renderAsset(page, {
+    await renderAsset(browser, {
       output: spec.output,
       width: spec.size,
       height: spec.size,
       alpha: true,
       waitFonts: false,
+      supersample: 2,
       html: renderIconHtml(spec),
     });
   }
@@ -1239,26 +1262,28 @@ try {
   };
 
   for (const spec of SCREENSHOT_SPECS) {
-    await renderAsset(page, {
+    await renderAsset(browser, {
       output: spec.output,
       width: spec.width,
       height: spec.height,
       alpha: false,
       waitFonts: true,
+      supersample: 2,
       html: renderScreenshotHtml(spec, icons),
     });
   }
 
   for (const spec of PROMO_SPECS) {
-    await renderAsset(page, {
+    await renderAsset(browser, {
       output: spec.output,
       width: spec.width,
       height: spec.height,
       alpha: false,
       waitFonts: true,
+      supersample: 2,
       html:
         spec.kind === "small"
-          ? renderPromoSmallHtml(icons)
+          ? renderPromoSmallHtml()
           : renderPromoMarqueeHtml(icons),
     });
   }
