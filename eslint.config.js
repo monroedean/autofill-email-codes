@@ -3,11 +3,16 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["dist/**", "node_modules/**", ".live-test-profile/**"],
+    ignores: [
+      "dist/**",
+      "release/**",
+      "node_modules/**",
+      ".live-test-profile/**",
+    ],
   },
   js.configs.recommended,
   {
-    files: ["**/*.js", "tests/**/*.mjs"],
+    files: ["**/*.js", "tests/**/*.mjs", "scripts/**/*.mjs"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

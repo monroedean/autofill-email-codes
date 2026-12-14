@@ -10,6 +10,7 @@
     "dev": "node build.mjs --watch",
     "format": "prettier --write .",
     "lint": "eslint .",
+    "pack": "node scripts/pack.mjs",
     "test": "vitest run",
     "test:browser": "npm run build && node tests/browser.mjs",
     "test:live": "npm run build && node tests/browser-live.mjs",

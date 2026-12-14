@@ -25,15 +25,16 @@ Fill an email verification code with one click on any HTTPS sign-in page—no pe
 
 ## Development
 
-| Command                | Purpose                                                                |
-| ---------------------- | ---------------------------------------------------------------------- |
-| `npm run build`        | Rebuild the unpacked extension in `dist/`                              |
-| `npm run dev`          | Watch bundled JavaScript. Restart for static asset changes.            |
-| `npm test`             | Run the Vitest and jsdom suites                                        |
-| `npm run lint`         | Check JavaScript with ESLint                                           |
-| `npm run test:browser` | Build and exercise a temporary Chromium profile with local fixtures    |
+| Command                | Purpose                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run build`        | Rebuild the unpacked extension in `dist/`                               |
+| `npm run dev`          | Watch bundled JavaScript. Restart for static asset changes.             |
+| `npm test`             | Run the Vitest and jsdom suites                                         |
+| `npm run lint`         | Check JavaScript with ESLint                                            |
+| `npm run test:browser` | Build and exercise a temporary Chromium profile with local fixtures     |
 | `npm run test:live`    | Build and run the opt-in live-Gmail Edge harness (`.live-test-profile`) |
-| `npm run check`        | Run lint, unit tests, build and browser checks                         |
+| `npm run check`        | Run lint, unit tests, build and browser checks                          |
+| `npm run pack`         | Validate manifest, build `dist/`, and package release zip in `release/` |
 
 For the browser test, install Chromium using `npx playwright-core install chromium` or set `CHROMIUM_PATH` to a compatible browser executable. In PowerShell, to use an installed Edge browser, run the following.
 
@@ -44,4 +45,4 @@ npm run test:browser
 
 The browser test intercepts page requests with synthetic HTML using the unmodified production manifest. Native UI prompts, live Gmail layouts, and compatibility with specific sign-in providers require live verification; you can run `npm run test:live` to exercise live Gmail inside a dedicated non-default `.live-test-profile` Edge window (kept separate from your daily Edge profile).
 
-See [SECURITY.md](SECURITY.md) for permissions and limitations.
+See [SECURITY.md](SECURITY.md) for permissions and limitations, and [PRIVACY.md](PRIVACY.md) for the privacy policy.

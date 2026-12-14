@@ -3,7 +3,7 @@
   "name": "Autofill Email Codes",
   "version": "0.6.0",
   "incognito": "not_allowed",
-  "description": "Automatically suggests recent Gmail verification codes on any HTTPS sign-in page, even with Gmail closed. One click to fill, local only.",
+  "description": "Suggests recent Gmail verification codes on any HTTPS sign-in page, even with Gmail closed. One click to fill, local only.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "alarms", "activeTab", "scripting"],
   "host_permissions": ["https://mail.google.com/*", "https://*/*"],
