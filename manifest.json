@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Autofill Email Codes",
+  "version": "0.6.0",
+  "incognito": "not_allowed",
+  "description": "Automatically suggests recent Gmail verification codes on any HTTPS sign-in page, even with Gmail closed. One click to fill, local only.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "activeTab", "scripting"],
+  "host_permissions": ["https://mail.google.com/*", "https://*/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Autofill Email Codes",
+    "default_icon": {
+      "16": "src/icons/icon-16.png",
+      "32": "src/icons/icon-32.png",
+      "48": "src/icons/icon-48.png",
+      "128": "src/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "src/icons/icon-16.png",
+    "32": "src/icons/icon-32.png",
+    "48": "src/icons/icon-48.png",
+    "128": "src/icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["src/content/gmail-watcher.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*/*"],
+      "exclude_matches": ["https://mail.google.com/*"],
+      "js": ["src/content/suggestion-chip.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://mail.google.com;"
+  }
+}

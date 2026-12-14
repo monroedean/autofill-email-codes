@@ -1,0 +1,41 @@
+{
+  "name": "autofill-email-codes",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension that suggests one-time email codes from Gmail and fills them on demand.",
+  "scripts": {
+    "build": "node build.mjs",
+    "clean": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\"",
+    "dev": "node build.mjs --watch",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:live": "npm run build && node tests/browser-live.mjs",
+    "check": "npm run lint && npm test && npm run test:browser"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "edge-extension",
+    "otp",
+    "gmail",
+    "autofill"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "jsdom": "^24.1.3",
+    "playwright-core": "^1.59.1",
+    "prettier": "^3.8.3",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "saxes": "^6.0.0",
+    "tldts": "^7.0.28"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autofill Email Codes</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body class="popup">
+    <div class="status-chip" id="statusChip" aria-live="polite">
+      <svg
+        id="warnIcon"
+        class="warn-ico"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        hidden
+      >
+        <path
+          d="M8 2.2L14.3 13.3H1.7L8 2.2Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8 6.4V9.3"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <circle cx="8" cy="11.4" r="0.8" fill="currentColor" />
+      </svg>
+      <span id="lamp" class="dot" aria-hidden="true"></span>
+      <span id="gmail" class="chip-label">Checking Gmail…</span>
+    </div>
+
+    <div class="site-block">
+      <h1 id="site" class="site">Checking site…</h1>
+      <p id="hint" class="sub"></p>
+      <p id="diagnostics" class="diag" hidden></p>
+    </div>
+
+    <div id="reconnectGuide" class="steps-list" hidden>
+      <div class="step-line">
+        <span class="step-num">1</span>
+        <span>
+          <span id="reconnectLead">Open</span>
+          <a
+            id="gmailLink"
+            class="inline-link"
+            href="https://mail.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >gmail.com ↗</a
+          >
+          <span id="reconnectTail">and sign in</span>
+        </span>
+      </div>
+      <div class="step-line">
+        <span class="step-num">2</span>
+        <span>Return here — codes resume automatically</span>
+      </div>
+    </div>
+
+    <div class="seg" role="group" aria-label="Gmail watching">
+      <button
+        type="button"
+        id="activeBtn"
+        class="seg-btn"
+        aria-pressed="true"
+        disabled
+      >
+        Active
+      </button>
+      <button
+        type="button"
+        id="pausedBtn"
+        class="seg-btn"
+        aria-pressed="false"
+        disabled
+      >
+        Paused
+      </button>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button type="button" id="copy" class="action-btn" hidden>
+        <span id="copyLabel">Copy code</span>
+        <span id="copySep" class="sep" aria-hidden="true">·</span>
+        <output id="copyTimer" class="mono"></output>
+      </button>
+      <button type="button" id="open" class="action-btn secondary-btn" hidden>
+        Open Gmail
+      </button>
+    </div>
+
+    <p id="notice" class="notice" role="status"></p>
+
+    <footer class="foot">Local only · 1m expiry · Click to fill</footer>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
