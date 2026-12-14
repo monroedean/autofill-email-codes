@@ -158,7 +158,7 @@ How to test:
 
 ## 5. Graphic Assets Upload Map (`store/assets/`)
 
-All PNGs are verified to exact pixel dimensions and store color-type requirements:
+All PNGs are generated deterministically via `npm run assets` (`scripts/generate-assets.mjs`) and verified to exact pixel dimensions and store color-type requirements:
 
 | Asset File                                               | Dimensions   | Color Format                            | Chrome Web Store               | Microsoft Edge Add-ons                                  |
 | -------------------------------------------------------- | ------------ | --------------------------------------- | ------------------------------ | ------------------------------------------------------- |
@@ -168,8 +168,7 @@ All PNGs are verified to exact pixel dimensions and store color-type requirement
 | `store/assets/promo-marquee-1400x560.png`                | `1400 × 560` | 24-bit RGB PNG (no alpha)               | Marquee Promo Tile (Optional)  | Large Promotional Tile (Optional)                       |
 | `store/assets/screenshot-1-inline-fill-1280x800.png`     | `1280 × 800` | 24-bit RGB PNG (no alpha)               | Screenshot 1 (Required)        | Screenshot 1 (Recommended)                              |
 | `store/assets/screenshot-2-popup-active-1280x800.png`    | `1280 × 800` | 24-bit RGB PNG (no alpha)               | Screenshot 2                   | Screenshot 2                                            |
-| `store/assets/screenshot-3-privacy-local-1280x800.png`   | `1280 × 800` | 24-bit RGB PNG (no alpha)               | Screenshot 3                   | Screenshot 3                                            |
-| `store/assets/screenshot-4-reconnect-guide-1280x800.png` | `1280 × 800` | 24-bit RGB PNG (no alpha)               | Screenshot 4                   | Screenshot 4                                            |
+| `store/assets/screenshot-3-reconnect-guide-1280x800.png` | `1280 × 800` | 24-bit RGB PNG (no alpha)               | Screenshot 3                   | Screenshot 3                                            |
 
 ---
 
@@ -180,7 +179,7 @@ All PNGs are verified to exact pixel dimensions and store color-type requirement
 1. Run `npm run pack` and verify `release/autofill-email-codes-v0.6.0.zip`.
 2. Confirm `https://github.com/monroedean/autofill-email-codes/blob/main/PRIVACY.md` opens without sign-in.
 3. Upload `release/autofill-email-codes-v0.6.0.zip` under **Package**.
-4. Fill **Store listing**: copy full description, select `Productivity`, upload `chrome-store-icon-128x128.png`, `promo-small-440x280.png`, `promo-marquee-1400x560.png`, and the 4 `screenshot-*-1280x800.png` images.
+4. Fill **Store listing**: copy full description, select `Productivity`, upload `chrome-store-icon-128x128.png`, `promo-small-440x280.png`, `promo-marquee-1400x560.png`, and the 3 `screenshot-*-1280x800.png` images.
 5. Fill **Privacy practices**: paste Single Purpose, all 6 permission justifications, Remote Code = No, data disclosures, and the Privacy Policy URL (`https://github.com/monroedean/autofill-email-codes/blob/main/PRIVACY.md`).
 6. Paste **Reviewer Testing Instructions** and submit for review.
 
@@ -189,5 +188,5 @@ All PNGs are verified to exact pixel dimensions and store color-type requirement
 1. Create a new extension submission in **Microsoft Partner Center**.
 2. Upload `release/autofill-email-codes-v0.6.0.zip` under **Packages**.
 3. Under **Properties**, select category `Productivity` and paste the Privacy Policy URL (`https://github.com/monroedean/autofill-email-codes/blob/main/PRIVACY.md`).
-4. Under **Store listings** (`English`), paste the Short Description / Full Description, add the 7 search tags, and upload `edge-store-logo-300x300.png`, `promo-small-440x280.png`, `promo-marquee-1400x560.png`, and the 4 `screenshot-*-1280x800.png` images.
+4. Under **Store listings** (`English`), paste the Short Description / Full Description, add the 7 search tags, and upload `edge-store-logo-300x300.png`, `promo-small-440x280.png`, `promo-marquee-1400x560.png`, and the 3 `screenshot-*-1280x800.png` images.
 5. Paste the **Notes for certification** (Reviewer Testing Instructions) and submit.

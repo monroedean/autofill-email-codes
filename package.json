@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Browser extension that suggests one-time email codes from Gmail and fills them on demand.",
   "scripts": {
+    "assets": "node scripts/generate-assets.mjs",
     "build": "node build.mjs",
     "clean": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\"",
     "dev": "node build.mjs --watch",
