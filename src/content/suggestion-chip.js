@@ -156,11 +156,11 @@ function start() {
       section{display:flex;align-items:center;padding:4px;border-radius:14px;background:#181615;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 8px 24px rgba(0,0,0,0.45);border:1px solid #2d2926}
       button{border:0;background:none;color:#f5f5f4;font:600 14px/1.3 "Segoe UI",sans-serif;cursor:pointer;border-radius:10px;padding:8px;min-width:0}
       button:hover,button:focus-visible{background:rgba(255,255,255,0.08)}
-      button:focus-visible{outline:2px solid #86efac}
+      button:focus-visible{outline:2px solid #fafaf9}
       .fill{display:flex;align-items:center;gap:10px}
-      strong{color:#86efac;white-space:nowrap}
+      strong{color:#fafaf9;white-space:nowrap}
       p{color:#f5f5f4;font:600 14px/1.35 "Segoe UI",sans-serif;max-width:220px;margin:4px 8px}
-      span{font-size:12px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:190px}
+      span{color:#d6d3d1;font-size:12px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:190px}
       time{font-size:12px;color:#a8a29e;white-space:nowrap}
     `;
     const section = document.createElement("section");

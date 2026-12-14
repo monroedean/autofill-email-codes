@@ -15,12 +15,12 @@
   --btn-hover: #35302e;
   --btn-border: #44403c;
   --btn-text: #fafaf9;
-  --chip-bg: rgba(134, 239, 172, 0.11);
-  --chip-border: rgba(134, 239, 172, 0.25);
-  --chip-text: #86efac;
-  --dot: #4ade80;
-  --dot-halo: rgba(74, 222, 128, 0.2);
-  --accent: #86efac;
+  --chip-bg: rgba(245, 245, 244, 0.08);
+  --chip-border: rgba(245, 245, 244, 0.16);
+  --chip-text: #f5f5f4;
+  --dot: #f5f5f4;
+  --dot-halo: rgba(245, 245, 244, 0.22);
+  --accent: #fafaf9;
   --warn-bg: rgba(251, 191, 36, 0.1);
   --warn-border: rgba(251, 191, 36, 0.26);
   --warn-text: #fcd34d;
