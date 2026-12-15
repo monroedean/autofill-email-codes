@@ -127,12 +127,24 @@ const PROMO_SPECS = [
     width: 440,
     height: 280,
     kind: "small",
+    scale: 1,
+    supersample: 1,
+  },
+  {
+    output: "release/previews/promo-small-1760x1120.png",
+    width: 440,
+    height: 280,
+    kind: "small",
+    scale: 4,
+    supersample: 1,
   },
   {
     output: "store/assets/promo-marquee-1400x560.png",
     width: 1400,
     height: 560,
     kind: "marquee",
+    scale: 1,
+    supersample: 2,
   },
 ];
 
@@ -1166,13 +1178,15 @@ function assertPngSpec(buffer, expected) {
 
 async function renderAsset(
   browser,
-  { output, width, height, alpha, html, waitFonts, supersample = 1 },
+  { output, width, height, alpha, html, waitFonts, scale = 1, supersample = 1 },
 ) {
   const outPath = path.join(rootDir, output);
+  const outputWidth = width * scale;
+  const outputHeight = height * scale;
   await mkdir(path.dirname(outPath), { recursive: true });
   const page = await browser.newPage({
     viewport: { width, height },
-    deviceScaleFactor: supersample,
+    deviceScaleFactor: scale * supersample,
   });
   let buffer;
   try {
@@ -1194,12 +1208,12 @@ async function renderAsset(
         omitBackground: alpha,
       });
       const downPage = await browser.newPage({
-        viewport: { width, height },
+        viewport: { width: outputWidth, height: outputHeight },
         deviceScaleFactor: 1,
       });
       try {
         await downPage.setContent(
-          `<!doctype html><html><body style="margin:0;overflow:hidden"><canvas id="c" width="${width}" height="${height}" style="display:block"></canvas></body></html>`,
+          `<!doctype html><html><body style="margin:0;overflow:hidden"><canvas id="c" width="${outputWidth}" height="${outputHeight}" style="display:block"></canvas></body></html>`,
         );
         await downPage.evaluate(
           async ({ dataUrl, width: w, height: h }) => {
@@ -1213,8 +1227,8 @@ async function renderAsset(
           },
           {
             dataUrl: `data:image/png;base64,${hiRes.toString("base64")}`,
-            width,
-            height,
+            width: outputWidth,
+            height: outputHeight,
           },
         );
         buffer = await downPage.screenshot({
@@ -1229,9 +1243,20 @@ async function renderAsset(
   } finally {
     await page.close();
   }
-  assertPngSpec(buffer, { output, width, height, alpha });
+  assertPngSpec(buffer, {
+    output,
+    width: outputWidth,
+    height: outputHeight,
+    alpha,
+  });
+  const mode = [
+    scale > 1 ? `${scale}x` : null,
+    supersample > 1 ? `${supersample}x supersampled` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
   process.stdout.write(
-    `Rendered ${output} (${width}x${height} ${alpha ? "RGBA" : "RGB"}${supersample > 1 ? `, ${supersample}x supersampled` : ""})\n`,
+    `Rendered ${output} (${outputWidth}x${outputHeight} ${alpha ? "RGBA" : "RGB"}${mode ? `, ${mode}` : ""})\n`,
   );
 }
 
@@ -1280,7 +1305,8 @@ try {
       height: spec.height,
       alpha: false,
       waitFonts: true,
-      supersample: 2,
+      scale: spec.scale,
+      supersample: spec.supersample,
       html:
         spec.kind === "small"
           ? renderPromoSmallHtml()
